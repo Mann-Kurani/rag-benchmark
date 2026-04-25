@@ -1,0 +1,55 @@
+rag-benchmark/
+├── .github/                 # CI/CD pipelines (Linting, local testing)
+├── configs/                 # YAML-based experiment management
+│   ├── experiments/         # Individual config for each of the 28 techniques
+│   │   ├── 01_naive_vector.yaml
+│   │   ├── 02_bm25_search.yaml
+│   │   ├── 19_naive_graphrag.yaml
+│   │   └── 28_agentic_rag.yaml
+│   ├── model_params.yaml    # Local model settings (context window, quantization)
+│   └── base_config.yaml     # Global settings (VRAM limits, local DB endpoints)
+├── data/                    # Data versioning (Excluded from Git)
+│   ├── raw/                 # Downloaded datasets (HotpotQA, FinanceBench, etc.)
+│   ├── processed/           # Cached chunks and local vector shards
+│   ├── results/             # Benchmark output (JSON/CSV logs per run)
+│   └── ground_truth/        # Evaluation sets for RAGAS/DeepEval
+├── docker/                  # Local infrastructure orchestration
+│   ├── milvus/              # Vector database config
+│   ├── neo4j/               # Graph database config
+│   └── meilisearch/         # Sparse/Keyword search (Local BM25 alternative)
+├── models/                  # Local weight storage (Symlinked to HF cache)
+│   ├── llms/                # Qwen, DeepSeek, Llama GGUFs
+│   ├── embeddings/          # BGE-M3, GTE-Large
+│   └── rerankers/           # FlashRank, Cohere-local
+├── notebooks/               # Analysis and visualization
+│   ├── 01_eda.ipynb
+│   └── 02_pareto_analysis.ipynb
+├── scripts/                 # CLI entry points and automation
+│   ├── setup_infra.sh       # Spin up Docker containers
+│   ├── run_experiment.py    # Main runner for benchmarking
+│   └── generate_report.py   # Aggregates results into charts
+├── src/                     # Core Package Logic
+│   └── rag_lab/
+│       ├── __init__.py
+│       ├── core/            # Abstract base classes and interfaces
+│       │   ├── base_retriever.py
+│       │   └── base_inference.py
+│       ├── inference/       # Local-only inference engines
+│       │   ├── ollama_wrapper.py
+│       │   └── vllm_engine.py
+│       ├── ingestion/       # Parsing and chunking strategies
+│       │   ├── local_embedders.py
+│       │   └── chunkers.py
+│       ├── retrievers/      # Technique-specific implementations
+│       │   ├── vector_search.py
+│       │   ├── graph_rag.py
+│       │   ├── hybrid_search.py
+│       │   └── colbert_local.py
+│       ├── evaluation/      # Local-judge metrics
+│       │   ├── ragas_eval.py
+│       │   └── custom_metrics.py
+│       └── utils/           # GPU monitoring and VRAM logging
+├── tests/                   # Pytest suite
+├── docker-compose.yml       # Orchestrates Milvus, Neo4j, and Meilisearch
+├── pyproject.toml           # uv/Poetry for deterministic dependencies
+└── README.md                # Local setup guide and hardware specs
